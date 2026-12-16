@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  /* Kurumsal lacivert / antrasit */
+  --color-navy-950: #080d1a;
+  --color-navy-900: #0f172a;
+  --color-navy-800: #18223a;
+  --color-navy-700: #26324c;
+
+  /* Altın / şampanya. 700 tonu açık zeminde metin için yeterli kontrast sağlar. */
+  --color-gold-200: #efe2c4;
+  --color-gold-300: #e2cc9d;
+  --color-gold-400: #d3b57a;
+  --color-gold-500: #c5a059;
+  --color-gold-600: #a98643;
+  --color-gold-700: #7f6430;
+
+  --color-mist: #f8fafc;
+  --color-whatsapp: #25d366;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Sabit üst menünün çapa hedeflerini örtmemesi için. */
+    scroll-padding-top: 5rem;
+    scrollbar-gutter: stable;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-white font-sans text-navy-900 antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-gold-500 text-navy-900;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 text-sm font-semibold tracking-wide transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400;
+  }
+
+  .btn-gold {
+    @apply bg-gold-500 text-navy-900 shadow-lg shadow-gold-500/20 hover:bg-gold-400;
+  }
+
+  .btn-outline-light {
+    @apply border border-white/40 text-white hover:border-gold-400 hover:text-gold-300;
+  }
+
+  .btn-navy {
+    @apply bg-navy-900 text-white hover:bg-navy-700;
+  }
+}
