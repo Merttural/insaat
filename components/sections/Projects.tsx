@@ -7,7 +7,7 @@ import { useCallback, useState } from "react";
 
 import { ProjectModal } from "@/components/sections/ProjectModal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { PROJECTS, STATUS_LABELS, type Project, type ProjectStatus } from "@/lib/projects";
+import { STATUS_LABELS, type Project, type ProjectStatus } from "@/lib/projects";
 
 type Filter = "all" | ProjectStatus;
 
@@ -17,14 +17,14 @@ const TABS: { id: Filter; label: string }[] = [
   { id: "completed", label: "Tamamlanan Projeler" },
 ];
 
-export function Projects() {
+export function Projects({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [selected, setSelected] = useState<Project | null>(null);
   const closeModal = useCallback(() => setSelected(null), []);
 
-  const visible = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.status === filter);
+  const visible = filter === "all" ? projects : projects.filter((p) => p.status === filter);
   const countFor = (id: Filter) =>
-    id === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.status === id).length;
+    id === "all" ? projects.length : projects.filter((p) => p.status === id).length;
 
   return (
     <section id="projeler" className="bg-white py-20 sm:py-28">
@@ -51,15 +51,22 @@ export function Projects() {
                 aria-selected={active}
                 aria-controls="proje-listesi"
                 onClick={() => setFilter(tab.id)}
-                className={`rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition ${
-                  active
-                    ? "bg-navy-900 text-white shadow"
-                    : "text-slate-600 hover:text-navy-900"
+                className={`relative rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap ${
+                  active ? "text-white" : "text-slate-600 hover:text-navy-900"
                 }`}
               >
-                {tab.label}
-                <span className={`ml-2 text-xs ${active ? "text-gold-400" : "text-slate-400"}`}>
-                  {countFor(tab.id)}
+                {active && (
+                  <motion.span
+                    layoutId="proje-filtre"
+                    className="absolute inset-0 rounded-full bg-navy-900 shadow"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  />
+                )}
+                <span className="relative z-10">
+                  {tab.label}
+                  <span className={`ml-2 text-xs ${active ? "text-gold-400" : "text-slate-400"}`}>
+                    {countFor(tab.id)}
+                  </span>
                 </span>
               </button>
             );
@@ -73,15 +80,16 @@ export function Projects() {
           className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout" initial={false}>
-            {visible.map((project) => (
+            {visible.map((project, index) => (
               <motion.li
                 key={project.id}
                 layout
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 36 }}
+                animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35 }}
-                className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl"
+                whileHover={{ y: -8 }}
+                transition={{ duration: 0.45, delay: index * 0.06 }}
+                className="group flex flex-col overflow-hidden rounded-[1.75rem] bg-mist shadow-sm transition-shadow duration-300 hover:shadow-xl"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-navy-900">
                   <Image
@@ -95,24 +103,22 @@ export function Projects() {
                     aria-hidden="true"
                     className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent"
                   />
-                  <span
-                    className={`absolute top-4 left-4 rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide ${
-                      project.status === "completed"
-                        ? "bg-gold-500 text-navy-900"
-                        : "bg-white text-navy-900"
-                    }`}
-                  >
-                    {STATUS_LABELS[project.status]}
+                  <span aria-hidden="true" className="card-shine pointer-events-none absolute inset-0" />
+                  <span className="absolute bottom-0 left-0 px-5 py-4 text-sm font-light text-white">
+                    <MapPin className="mb-1 h-4 w-4" aria-hidden="true" />
+                    {project.location}
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="text-xl font-semibold text-navy-900">{project.name}</h3>
+                <div className="relative flex flex-1 flex-col p-6">
+                  <span className="absolute -top-7 right-6 flex h-14 w-14 items-center justify-center rounded-full bg-gold-500 text-navy-900 shadow-md transition duration-500 group-hover:rotate-45">
+                    <ArrowUpRight className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <h3 className="pr-16 text-xl font-medium text-navy-900">{project.name}</h3>
+                  <p className="mt-2 text-sm font-light text-navy-700">
+                    {STATUS_LABELS[project.status]}
+                  </p>
                   <ul className="mt-4 space-y-2 text-sm text-slate-600">
-                    <li className="flex items-center gap-2.5">
-                      <MapPin className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
-                      {project.location}
-                    </li>
                     <li className="flex items-center gap-2.5">
                       <Home className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
                       {project.units} daire

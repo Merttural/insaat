@@ -1,0 +1,438 @@
+[
+  {
+    "id": "moda-konaklari",
+    "name": "BG Soğanlı Konakları",
+    "location": "Bahçelievler / İstanbul",
+    "neighborhood": "Soğanlı",
+    "status": "completed",
+    "units": 24,
+    "floors": "2 bodrum + zemin + 7 kat",
+    "deliveryYear": 2024,
+    "progress": null,
+    "summary": "Soğanlı'da iki bitişik apartmanın kat maliklerinin tamamıyla anlaşılarak dönüştürüldüğü butik proje. Tüm daireler iskanı alınmış olarak teslim edildi.",
+    "coverKey": "facadeBalconies",
+    "galleryKeys": [
+      "facadeBalconies",
+      "livingLuxury",
+      "kitchen"
+    ],
+    "specs": [
+      {
+        "label": "Beton sınıfı",
+        "value": "C40 hazır beton"
+      },
+      {
+        "label": "Temel sistemi",
+        "value": "Radye temel, bohçalama su yalıtımı"
+      },
+      {
+        "label": "Taşıyıcı sistem",
+        "value": "Betonarme perde – çerçeve"
+      },
+      {
+        "label": "Deprem yönetmeliği",
+        "value": "TBDY 2018'e tam uyum"
+      },
+      {
+        "label": "Akıllı ev",
+        "value": "KNX altyapılı aydınlatma, iklimlendirme ve güvenlik"
+      },
+      {
+        "label": "Yalıtım",
+        "value": "Taşyünü mantolama, Low-E ısıcam"
+      },
+      {
+        "label": "Otopark",
+        "value": "2 bodrum katta 30 araçlık kapalı otopark"
+      }
+    ],
+    "floorPlans": [
+      {
+        "type": "2+1",
+        "area": "95 – 105 m²",
+        "count": 8
+      },
+      {
+        "type": "3+1",
+        "area": "135 – 150 m²",
+        "count": 12
+      },
+      {
+        "type": "4+1 Dubleks",
+        "area": "210 – 225 m²",
+        "count": 4
+      }
+    ],
+    "features": [
+      "Deprem jeneratörü",
+      "Elektrikli araç şarj altyapısı",
+      "Yerden ısıtma",
+      "7/24 kamera güvenliği"
+    ]
+  },
+  {
+    "id": "suadiye-rezidans",
+    "name": "BG Şirinevler Rezidans",
+    "location": "Bahçelievler / İstanbul",
+    "neighborhood": "Şirinevler",
+    "status": "completed",
+    "units": 32,
+    "floors": "3 bodrum + zemin + 12 kat",
+    "deliveryYear": 2023,
+    "progress": null,
+    "summary": "Şirinevler'de 28 kat malikiyle yürütülen dönüşüm projesi. Lobi, fitness salonu ve teras bahçesiyle rezidans konforunu aile yaşamına taşıyor.",
+    "coverKey": "facadeDark",
+    "galleryKeys": [
+      "facadeDark",
+      "livingWood",
+      "livingModern"
+    ],
+    "specs": [
+      {
+        "label": "Beton sınıfı",
+        "value": "C40 hazır beton"
+      },
+      {
+        "label": "Temel sistemi",
+        "value": "Radye temel, fore kazıklı iksa"
+      },
+      {
+        "label": "Taşıyıcı sistem",
+        "value": "Betonarme perde duvarlı sistem"
+      },
+      {
+        "label": "Deprem yönetmeliği",
+        "value": "TBDY 2018'e tam uyum"
+      },
+      {
+        "label": "Akıllı ev",
+        "value": "Merkezi akıllı ev otomasyonu, görüntülü diafon"
+      },
+      {
+        "label": "Yalıtım",
+        "value": "Dış cephe mantolama, katlar arası ses yalıtımı"
+      },
+      {
+        "label": "Otopark",
+        "value": "3 bodrum katta 44 araçlık kapalı otopark"
+      }
+    ],
+    "floorPlans": [
+      {
+        "type": "1+1",
+        "area": "62 – 70 m²",
+        "count": 6
+      },
+      {
+        "type": "2+1",
+        "area": "98 – 110 m²",
+        "count": 12
+      },
+      {
+        "type": "3+1",
+        "area": "140 – 158 m²",
+        "count": 12
+      },
+      {
+        "type": "4+1",
+        "area": "195 – 205 m²",
+        "count": 2
+      }
+    ],
+    "features": [
+      "Resepsiyonlu lobi",
+      "Fitness salonu",
+      "Teras bahçesi",
+      "VRF iklimlendirme"
+    ]
+  },
+  {
+    "id": "kosuyolu-evleri",
+    "name": "BG Yenibosna Evleri",
+    "location": "Bahçelievler / İstanbul",
+    "neighborhood": "Yenibosna",
+    "status": "completed",
+    "units": 18,
+    "floors": "1 bodrum + zemin + 4 kat",
+    "deliveryYear": 2021,
+    "progress": null,
+    "summary": "Yenibosna'nın az katlı dokusuna uygun, geniş bahçeli ve doğal cephe malzemeli butik konut. Kat maliklerinin tamamı aynı binada yeni dairesine kavuştu.",
+    "coverKey": "lowRise",
+    "galleryKeys": [
+      "lowRise",
+      "livingPlants",
+      "livingBright"
+    ],
+    "specs": [
+      {
+        "label": "Beton sınıfı",
+        "value": "C35 hazır beton"
+      },
+      {
+        "label": "Temel sistemi",
+        "value": "Radye temel"
+      },
+      {
+        "label": "Taşıyıcı sistem",
+        "value": "Betonarme perde – çerçeve"
+      },
+      {
+        "label": "Deprem yönetmeliği",
+        "value": "TBDY 2018'e tam uyum"
+      },
+      {
+        "label": "Akıllı ev",
+        "value": "Akıllı termostat ve uzaktan erişimli güvenlik"
+      },
+      {
+        "label": "Yalıtım",
+        "value": "Taşyünü mantolama, üçlü cam doğrama"
+      },
+      {
+        "label": "Otopark",
+        "value": "Bodrum katta 20 araçlık kapalı otopark"
+      }
+    ],
+    "floorPlans": [
+      {
+        "type": "2+1",
+        "area": "90 – 100 m²",
+        "count": 6
+      },
+      {
+        "type": "3+1",
+        "area": "128 – 142 m²",
+        "count": 10
+      },
+      {
+        "type": "4+1 Dubleks",
+        "area": "190 – 200 m²",
+        "count": 2
+      }
+    ],
+    "features": [
+      "Peyzajlı ortak bahçe",
+      "Doğal ahşap cephe detayları",
+      "Yağmur suyu geri kazanımı",
+      "Bisiklet parkı"
+    ]
+  },
+  {
+    "id": "goztepe-park",
+    "name": "BG Bahçelievler Park",
+    "location": "Bahçelievler / İstanbul",
+    "neighborhood": "Bahçelievler",
+    "status": "ongoing",
+    "units": 40,
+    "floors": "2 bodrum + zemin + 10 kat",
+    "deliveryYear": 2027,
+    "progress": 70,
+    "summary": "Bahçelievler'de iki bloklu, peyzaj ağırlıklı dönüşüm projesi. Kaba inşaat tamamlandı, cephe ve ince işler sürüyor. Kat malikleri ilerlemeyi şantiye kamerasından izliyor.",
+    "coverKey": "gardenPool",
+    "galleryKeys": [
+      "gardenPool",
+      "siteCranes",
+      "livingOpen"
+    ],
+    "specs": [
+      {
+        "label": "Beton sınıfı",
+        "value": "C40 hazır beton"
+      },
+      {
+        "label": "Temel sistemi",
+        "value": "Radye temel, bohçalama su yalıtımı"
+      },
+      {
+        "label": "Taşıyıcı sistem",
+        "value": "Betonarme perde duvarlı sistem"
+      },
+      {
+        "label": "Deprem yönetmeliği",
+        "value": "TBDY 2018'e tam uyum"
+      },
+      {
+        "label": "Akıllı ev",
+        "value": "KNX altyapılı akıllı ev sistemi"
+      },
+      {
+        "label": "Yalıtım",
+        "value": "Taşyünü mantolama, Low-E ısıcam"
+      },
+      {
+        "label": "Otopark",
+        "value": "2 bodrum katta 52 araçlık kapalı otopark"
+      }
+    ],
+    "floorPlans": [
+      {
+        "type": "2+1",
+        "area": "100 – 112 m²",
+        "count": 14
+      },
+      {
+        "type": "3+1",
+        "area": "142 – 160 m²",
+        "count": 20
+      },
+      {
+        "type": "4+1",
+        "area": "198 – 215 m²",
+        "count": 6
+      }
+    ],
+    "features": [
+      "Süs havuzlu iç bahçe",
+      "Çocuk oyun alanı",
+      "Elektrikli araç şarj istasyonları",
+      "7/24 şantiye kamerası erişimi"
+    ]
+  },
+  {
+    "id": "atasehir-teras",
+    "name": "BG Kocasinan Teras",
+    "location": "Bahçelievler / İstanbul",
+    "neighborhood": "Kocasinan",
+    "status": "ongoing",
+    "units": 56,
+    "floors": "3 bodrum + zemin + 14 kat",
+    "deliveryYear": 2028,
+    "progress": 35,
+    "summary": "Kocasinan'da yükselen, geniş teraslı konut projesi. Temel ve bodrum katlar tamamlandı; kaba inşaat programa uygun ilerliyor.",
+    "coverKey": "whiteTower",
+    "galleryKeys": [
+      "whiteTower",
+      "siteRebar",
+      "livingModern"
+    ],
+    "specs": [
+      {
+        "label": "Beton sınıfı",
+        "value": "C40 hazır beton"
+      },
+      {
+        "label": "Temel sistemi",
+        "value": "Radye temel, fore kazıklı iksa"
+      },
+      {
+        "label": "Taşıyıcı sistem",
+        "value": "Betonarme perde duvarlı sistem"
+      },
+      {
+        "label": "Deprem yönetmeliği",
+        "value": "TBDY 2018'e tam uyum"
+      },
+      {
+        "label": "Akıllı ev",
+        "value": "Merkezi akıllı ev otomasyonu"
+      },
+      {
+        "label": "Yalıtım",
+        "value": "Dış cephe mantolama, katlar arası ses yalıtımı"
+      },
+      {
+        "label": "Otopark",
+        "value": "3 bodrum katta 76 araçlık kapalı otopark"
+      }
+    ],
+    "floorPlans": [
+      {
+        "type": "1+1",
+        "area": "60 – 68 m²",
+        "count": 12
+      },
+      {
+        "type": "2+1",
+        "area": "96 – 108 m²",
+        "count": 20
+      },
+      {
+        "type": "3+1",
+        "area": "138 – 155 m²",
+        "count": 20
+      },
+      {
+        "type": "4+1",
+        "area": "190 – 204 m²",
+        "count": 4
+      }
+    ],
+    "features": [
+      "Her dairede teras",
+      "Kapalı yüzme havuzu",
+      "Fitness ve sauna",
+      "7/24 şantiye kamerası erişimi"
+    ]
+  },
+  {
+    "id": "erenkoy-life",
+    "name": "BG Siyavuşpaşa Life",
+    "location": "Bahçelievler / İstanbul",
+    "neighborhood": "Siyavuşpaşa",
+    "status": "ongoing",
+    "units": 28,
+    "floors": "2 bodrum + zemin + 8 kat",
+    "deliveryYear": 2028,
+    "progress": 15,
+    "summary": "Siyavuşpaşa'da kat malikleriyle imzalanan sözleşmenin ardından ruhsatı alınan proje. Hafriyat ve iksa işleri tamamlandı, radye temel imalatı sürüyor.",
+    "coverKey": "whiteCubic",
+    "galleryKeys": [
+      "whiteCubic",
+      "siteTeam",
+      "livingBright"
+    ],
+    "specs": [
+      {
+        "label": "Beton sınıfı",
+        "value": "C35 hazır beton"
+      },
+      {
+        "label": "Temel sistemi",
+        "value": "Radye temel, bohçalama su yalıtımı"
+      },
+      {
+        "label": "Taşıyıcı sistem",
+        "value": "Betonarme perde – çerçeve"
+      },
+      {
+        "label": "Deprem yönetmeliği",
+        "value": "TBDY 2018'e tam uyum"
+      },
+      {
+        "label": "Akıllı ev",
+        "value": "KNX altyapılı akıllı ev sistemi"
+      },
+      {
+        "label": "Yalıtım",
+        "value": "Taşyünü mantolama, Low-E ısıcam"
+      },
+      {
+        "label": "Otopark",
+        "value": "2 bodrum katta 34 araçlık kapalı otopark"
+      }
+    ],
+    "floorPlans": [
+      {
+        "type": "2+1",
+        "area": "94 – 104 m²",
+        "count": 10
+      },
+      {
+        "type": "3+1",
+        "area": "132 – 148 m²",
+        "count": 14
+      },
+      {
+        "type": "3+1 Bahçe Dubleksi",
+        "area": "175 – 185 m²",
+        "count": 4
+      }
+    ],
+    "features": [
+      "Bahçe kullanımlı zemin daireler",
+      "Deprem jeneratörü",
+      "Yerden ısıtma",
+      "7/24 şantiye kamerası erişimi"
+    ]
+  }
+]

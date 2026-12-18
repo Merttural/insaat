@@ -1,25 +1,24 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display:
-    var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-rubik), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-rubik), ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme {
-  /* Kurumsal lacivert / antrasit */
-  --color-navy-950: #080d1a;
-  --color-navy-900: #0f172a;
-  --color-navy-800: #18223a;
-  --color-navy-700: #26324c;
+  /* ŞUA tarzı kömür gri zemin */
+  --color-navy-950: #24282a;
+  --color-navy-900: #394042;
+  --color-navy-800: #4a5255;
+  --color-navy-700: #5d676b;
 
-  /* Altın / şampanya. 700 tonu açık zeminde metin için yeterli kontrast sağlar. */
-  --color-gold-200: #efe2c4;
-  --color-gold-300: #e2cc9d;
-  --color-gold-400: #d3b57a;
-  --color-gold-500: #c5a059;
-  --color-gold-600: #a98643;
-  --color-gold-700: #7f6430;
+  /* Turkuaz vurgu. 700 tonu açık zeminde metin için yeterli kontrast sağlar. */
+  --color-gold-200: #e7f7fb;
+  --color-gold-300: #c5ebf4;
+  --color-gold-400: #8fd6e6;
+  --color-gold-500: #6fc8dd;
+  --color-gold-600: #2f93ab;
+  --color-gold-700: #1b6d82;
 
   --color-mist: #f8fafc;
   --color-whatsapp: #25d366;
@@ -55,17 +54,87 @@
   }
 }
 
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(-50%);
+  }
+  50% {
+    transform: translateY(calc(-50% - 10px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns,
+  .animate-float,
+  .slide-progress {
+    animation: none;
+  }
+}
+
 @layer components {
   .container-page {
     @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 text-sm font-semibold tracking-wide transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400;
+    @apply inline-flex items-center justify-center gap-3 rounded-full px-7 py-3.5 text-base font-medium tracking-wide transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400;
   }
 
   .btn-gold {
-    @apply bg-gold-500 text-navy-900 shadow-lg shadow-gold-500/20 hover:bg-gold-400;
+    @apply bg-gold-500 text-navy-900 shadow-lg shadow-gold-500/25 hover:bg-gold-400;
+  }
+
+  .kenburns {
+    animation: kenburns 16s ease-out both;
+  }
+
+  .animate-float {
+    animation: float-y 4.5s ease-in-out infinite;
+  }
+
+  .slide-progress {
+    transform-origin: left;
+    animation: slide-progress 6.5s linear;
+  }
+
+  [data-paused] .slide-progress {
+    animation-play-state: paused;
+  }
+
+  .card-shine {
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 48%, transparent 62%);
+    transform: translateX(-120%);
+  }
+
+  .group:hover .card-shine {
+    transform: translateX(120%);
+    transition: transform 0.8s ease;
+  }
+
+  .bg-texture {
+    background-color: #394042;
+    background-image:
+      radial-gradient(ellipse at 15% 0%, rgb(111 200 221 / 0.16), transparent 42%),
+      radial-gradient(ellipse at 90% 100%, rgb(0 0 0 / 0.28), transparent 46%);
   }
 
   .btn-outline-light {

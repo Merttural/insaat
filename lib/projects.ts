@@ -1,4 +1,4 @@
-import { IMAGES, type SiteImage } from "@/lib/images";
+import { IMAGES, type ImageKey, type SiteImage } from "@/lib/images";
 
 export type ProjectStatus = "ongoing" | "completed";
 
@@ -17,7 +17,7 @@ export interface FloorPlan {
 export interface Project {
   id: string;
   name: string;
-  /** Kartta gösterilen konum, ör. "Kadıköy / İstanbul". */
+  /** Kartta gösterilen konum, ör. "Bahçelievler / İstanbul". */
   location: string;
   neighborhood: string;
   status: ProjectStatus;
@@ -34,220 +34,200 @@ export interface Project {
   features: string[];
 }
 
+/** Panelin kaydettiği, görsel anahtarı taşıyan kayıt. */
+export interface ProjectRecord {
+  id: string;
+  name: string;
+  location: string;
+  neighborhood: string;
+  status: ProjectStatus;
+  units: number;
+  floors: string;
+  deliveryYear: number;
+  progress: number | null;
+  summary: string;
+  coverKey: string;
+  galleryKeys: string[];
+  specs: ProjectSpec[];
+  floorPlans: FloorPlan[];
+  features: string[];
+}
+
 export const STATUS_LABELS: Record<ProjectStatus, string> = {
   ongoing: "Devam Ediyor",
   completed: "Tamamlandı",
 };
 
-/** Tamamlanan projeler önce listelenir. */
-export const PROJECTS: Project[] = [
-  {
-    id: "moda-konaklari",
-    name: "Aras Moda Konakları",
-    location: "Kadıköy / İstanbul",
-    neighborhood: "Moda",
-    status: "completed",
-    units: 24,
-    floors: "2 bodrum + zemin + 7 kat",
-    deliveryYear: 2024,
-    summary:
-      "1974 yapımı iki bitişik apartmanın kat maliklerinin tamamıyla anlaşılarak dönüştürüldüğü, denize yürüme mesafesindeki butik proje. Tüm daireler iskanı alınmış olarak, sözleşme tarihinden iki ay önce teslim edildi.",
-    cover: IMAGES.facadeBalconies,
-    gallery: [IMAGES.facadeBalconies, IMAGES.livingLuxury, IMAGES.kitchen],
-    specs: [
-      { label: "Beton sınıfı", value: "C40 hazır beton" },
-      { label: "Temel sistemi", value: "Radye temel, bohçalama su yalıtımı" },
-      { label: "Taşıyıcı sistem", value: "Betonarme perde – çerçeve" },
-      { label: "Deprem yönetmeliği", value: "TBDY 2018'e tam uyum" },
-      { label: "Akıllı ev", value: "KNX altyapılı aydınlatma, iklimlendirme ve güvenlik" },
-      { label: "Yalıtım", value: "Taşyünü mantolama, Low-E ısıcam" },
-      { label: "Otopark", value: "2 bodrum katta 30 araçlık kapalı otopark" },
-    ],
-    floorPlans: [
-      { type: "2+1", area: "95 – 105 m²", count: 8 },
-      { type: "3+1", area: "135 – 150 m²", count: 12 },
-      { type: "4+1 Dubleks", area: "210 – 225 m²", count: 4 },
-    ],
-    features: [
-      "Deprem jeneratörü",
-      "Elektrikli araç şarj altyapısı",
-      "Yerden ısıtma",
-      "7/24 kamera güvenliği",
-    ],
-  },
-  {
-    id: "suadiye-rezidans",
-    name: "Aras Suadiye Rezidans",
-    location: "Kadıköy / İstanbul",
-    neighborhood: "Suadiye",
-    status: "completed",
-    units: 32,
-    floors: "3 bodrum + zemin + 12 kat",
-    deliveryYear: 2023,
-    summary:
-      "Bağdat Caddesi'ne paralel konumda, 28 kat malikiyle yürütülen dönüşüm projesi. Lobi, fitness salonu ve teras bahçesiyle rezidans konforunu aile yaşamına taşıyor.",
-    cover: IMAGES.facadeDark,
-    gallery: [IMAGES.facadeDark, IMAGES.livingWood, IMAGES.livingModern],
-    specs: [
-      { label: "Beton sınıfı", value: "C40 hazır beton" },
-      { label: "Temel sistemi", value: "Radye temel, fore kazıklı iksa" },
-      { label: "Taşıyıcı sistem", value: "Betonarme perde duvarlı sistem" },
-      { label: "Deprem yönetmeliği", value: "TBDY 2018'e tam uyum" },
-      { label: "Akıllı ev", value: "Merkezi akıllı ev otomasyonu, görüntülü diafon" },
-      { label: "Yalıtım", value: "Dış cephe mantolama, katlar arası ses yalıtımı" },
-      { label: "Otopark", value: "3 bodrum katta 44 araçlık kapalı otopark" },
-    ],
-    floorPlans: [
-      { type: "1+1", area: "62 – 70 m²", count: 6 },
-      { type: "2+1", area: "98 – 110 m²", count: 12 },
-      { type: "3+1", area: "140 – 158 m²", count: 12 },
-      { type: "4+1", area: "195 – 205 m²", count: 2 },
-    ],
-    features: [
-      "Resepsiyonlu lobi",
-      "Fitness salonu",
-      "Teras bahçesi",
-      "VRF iklimlendirme",
-    ],
-  },
-  {
-    id: "kosuyolu-evleri",
-    name: "Aras Koşuyolu Evleri",
-    location: "Kadıköy / İstanbul",
-    neighborhood: "Koşuyolu",
-    status: "completed",
-    units: 18,
-    floors: "1 bodrum + zemin + 4 kat",
-    deliveryYear: 2021,
-    summary:
-      "Koşuyolu'nun az katlı dokusuna uygun, geniş bahçeli ve doğal cephe malzemeli butik konut. 14 kat malikinin tamamı aynı binada yeni dairesine kavuştu.",
-    cover: IMAGES.lowRise,
-    gallery: [IMAGES.lowRise, IMAGES.livingPlants, IMAGES.livingBright],
-    specs: [
-      { label: "Beton sınıfı", value: "C35 hazır beton" },
-      { label: "Temel sistemi", value: "Radye temel" },
-      { label: "Taşıyıcı sistem", value: "Betonarme perde – çerçeve" },
-      { label: "Deprem yönetmeliği", value: "TBDY 2018'e tam uyum" },
-      { label: "Akıllı ev", value: "Akıllı termostat ve uzaktan erişimli güvenlik" },
-      { label: "Yalıtım", value: "Taşyünü mantolama, üçlü cam doğrama" },
-      { label: "Otopark", value: "Bodrum katta 20 araçlık kapalı otopark" },
-    ],
-    floorPlans: [
-      { type: "2+1", area: "90 – 100 m²", count: 6 },
-      { type: "3+1", area: "128 – 142 m²", count: 10 },
-      { type: "4+1 Dubleks", area: "190 – 200 m²", count: 2 },
-    ],
-    features: [
-      "Peyzajlı ortak bahçe",
-      "Doğal ahşap cephe detayları",
-      "Yağmur suyu geri kazanımı",
-      "Bisiklet parkı",
-    ],
-  },
-  {
-    id: "goztepe-park",
-    name: "Aras Göztepe Park",
-    location: "Kadıköy / İstanbul",
-    neighborhood: "Göztepe",
+const IMAGE_KEYS = new Set<string>(Object.keys(IMAGES));
+
+export function isImageKey(value: string): value is ImageKey {
+  return IMAGE_KEYS.has(value);
+}
+
+export function imageByKey(key: string): SiteImage {
+  if (isImageKey(key)) return IMAGES[key];
+  return IMAGES.facadeBalconies;
+}
+
+export function toProject(record: ProjectRecord): Project {
+  const galleryKeys = record.galleryKeys.filter(isImageKey);
+  const gallery = (galleryKeys.length > 0 ? galleryKeys : [record.coverKey]).map(imageByKey);
+  return {
+    id: record.id,
+    name: record.name,
+    location: record.location,
+    neighborhood: record.neighborhood,
+    status: record.status,
+    units: record.units,
+    floors: record.floors,
+    deliveryYear: record.deliveryYear,
+    progress: record.status === "ongoing" && record.progress != null ? record.progress : undefined,
+    summary: record.summary,
+    cover: imageByKey(record.coverKey),
+    gallery,
+    specs: record.specs,
+    floorPlans: record.floorPlans,
+    features: record.features,
+  };
+}
+
+function clip(value: unknown, max: number): string {
+  return String(value ?? "").trim().slice(0, max);
+}
+
+function slug(value: string): string {
+  return value
+    .toLocaleLowerCase("tr")
+    .replace(/ğ/g, "g")
+    .replace(/ü/g, "u")
+    .replace(/ş/g, "s")
+    .replace(/ı/g, "i")
+    .replace(/ö/g, "o")
+    .replace(/ç/g, "c")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 48);
+}
+
+export function blankProject(name = "Yeni Proje"): ProjectRecord {
+  const id = slug(name) || "yeni-proje";
+  return {
+    id,
+    name,
+    location: "Bahçelievler / İstanbul",
+    neighborhood: "Soğanlı",
     status: "ongoing",
-    units: 40,
-    floors: "2 bodrum + zemin + 10 kat",
-    deliveryYear: 2027,
-    progress: 70,
-    summary:
-      "Göztepe Parkı'na komşu parselde iki bloklu, peyzaj ağırlıklı dönüşüm projesi. Kaba inşaat tamamlandı, cephe ve ince işler sürüyor. Kat malikleri ilerlemeyi şantiye kamerasından izliyor.",
-    cover: IMAGES.gardenPool,
-    gallery: [IMAGES.gardenPool, IMAGES.siteCranes, IMAGES.livingOpen],
-    specs: [
-      { label: "Beton sınıfı", value: "C40 hazır beton" },
-      { label: "Temel sistemi", value: "Radye temel, bohçalama su yalıtımı" },
-      { label: "Taşıyıcı sistem", value: "Betonarme perde duvarlı sistem" },
-      { label: "Deprem yönetmeliği", value: "TBDY 2018'e tam uyum" },
-      { label: "Akıllı ev", value: "KNX altyapılı akıllı ev sistemi" },
-      { label: "Yalıtım", value: "Taşyünü mantolama, Low-E ısıcam" },
-      { label: "Otopark", value: "2 bodrum katta 52 araçlık kapalı otopark" },
-    ],
-    floorPlans: [
-      { type: "2+1", area: "100 – 112 m²", count: 14 },
-      { type: "3+1", area: "142 – 160 m²", count: 20 },
-      { type: "4+1", area: "198 – 215 m²", count: 6 },
-    ],
-    features: [
-      "Süs havuzlu iç bahçe",
-      "Çocuk oyun alanı",
-      "Elektrikli araç şarj istasyonları",
-      "7/24 şantiye kamerası erişimi",
-    ],
-  },
-  {
-    id: "atasehir-teras",
-    name: "Aras Ataşehir Teras",
-    location: "Ataşehir / İstanbul",
-    neighborhood: "İçerenköy",
-    status: "ongoing",
-    units: 56,
-    floors: "3 bodrum + zemin + 14 kat",
-    deliveryYear: 2028,
-    progress: 35,
-    summary:
-      "36 kat malikli Yeşilyurt Sitesi'nin yerinde yükselen, geniş teraslı konut projesi. Temel ve bodrum katlar tamamlandı; kaba inşaat programın önünde ilerliyor.",
-    cover: IMAGES.whiteTower,
-    gallery: [IMAGES.whiteTower, IMAGES.siteRebar, IMAGES.livingModern],
-    specs: [
-      { label: "Beton sınıfı", value: "C40 hazır beton" },
-      { label: "Temel sistemi", value: "Radye temel, fore kazıklı iksa" },
-      { label: "Taşıyıcı sistem", value: "Betonarme perde duvarlı sistem" },
-      { label: "Deprem yönetmeliği", value: "TBDY 2018'e tam uyum" },
-      { label: "Akıllı ev", value: "Merkezi akıllı ev otomasyonu" },
-      { label: "Yalıtım", value: "Dış cephe mantolama, katlar arası ses yalıtımı" },
-      { label: "Otopark", value: "3 bodrum katta 76 araçlık kapalı otopark" },
-    ],
-    floorPlans: [
-      { type: "1+1", area: "60 – 68 m²", count: 12 },
-      { type: "2+1", area: "96 – 108 m²", count: 20 },
-      { type: "3+1", area: "138 – 155 m²", count: 20 },
-      { type: "4+1", area: "190 – 204 m²", count: 4 },
-    ],
-    features: [
-      "Her dairede teras",
-      "Kapalı yüzme havuzu",
-      "Fitness ve sauna",
-      "7/24 şantiye kamerası erişimi",
-    ],
-  },
-  {
-    id: "erenkoy-life",
-    name: "Aras Erenköy Life",
-    location: "Kadıköy / İstanbul",
-    neighborhood: "Erenköy",
-    status: "ongoing",
-    units: 28,
-    floors: "2 bodrum + zemin + 8 kat",
-    deliveryYear: 2028,
-    progress: 15,
-    summary:
-      "Erenköy'de 22 kat malikiyle imzalanan sözleşmenin ardından ruhsatı alınan proje. Hafriyat ve iksa işleri tamamlandı, radye temel imalatı sürüyor.",
-    cover: IMAGES.whiteCubic,
-    gallery: [IMAGES.whiteCubic, IMAGES.siteTeam, IMAGES.livingBright],
-    specs: [
-      { label: "Beton sınıfı", value: "C35 hazır beton" },
-      { label: "Temel sistemi", value: "Radye temel, bohçalama su yalıtımı" },
-      { label: "Taşıyıcı sistem", value: "Betonarme perde – çerçeve" },
-      { label: "Deprem yönetmeliği", value: "TBDY 2018'e tam uyum" },
-      { label: "Akıllı ev", value: "KNX altyapılı akıllı ev sistemi" },
-      { label: "Yalıtım", value: "Taşyünü mantolama, Low-E ısıcam" },
-      { label: "Otopark", value: "2 bodrum katta 34 araçlık kapalı otopark" },
-    ],
-    floorPlans: [
-      { type: "2+1", area: "94 – 104 m²", count: 10 },
-      { type: "3+1", area: "132 – 148 m²", count: 14 },
-      { type: "3+1 Bahçe Dubleksi", area: "175 – 185 m²", count: 4 },
-    ],
-    features: [
-      "Bahçe kullanımlı zemin daireler",
-      "Deprem jeneratörü",
-      "Yerden ısıtma",
-      "7/24 şantiye kamerası erişimi",
-    ],
-  },
-];
+    units: 12,
+    floors: "Zemin + 5 kat",
+    deliveryYear: new Date().getFullYear() + 2,
+    progress: 10,
+    summary: "",
+    coverKey: "facadeBalconies",
+    galleryKeys: ["facadeBalconies"],
+    specs: [{ label: "Beton sınıfı", value: "C35 hazır beton" }],
+    floorPlans: [{ type: "2+1", area: "90 – 100 m²", count: 4 }],
+    features: [],
+  };
+}
+
+export function parseProjectRecords(
+  input: unknown,
+): { ok: true; projects: ProjectRecord[] } | { ok: false; error: string } {
+  if (!Array.isArray(input)) return { ok: false, error: "Proje listesi geçersiz." };
+  if (input.length > 24) return { ok: false, error: "En fazla 24 proje kaydedilebilir." };
+
+  const ids = new Set<string>();
+  const projects: ProjectRecord[] = [];
+
+  for (const item of input) {
+    if (!item || typeof item !== "object") return { ok: false, error: "Proje kaydı geçersiz." };
+    const row = item as Record<string, unknown>;
+    const id = slug(clip(row.id, 60));
+    if (!id) return { ok: false, error: "Proje kimliği boş olamaz." };
+    if (ids.has(id)) return { ok: false, error: "Aynı kimliğe sahip iki proje var." };
+    ids.add(id);
+
+    const name = clip(row.name, 80);
+    if (name.length < 2) return { ok: false, error: "Proje adı en az 2 karakter olmalı." };
+
+    const status = row.status === "completed" ? "completed" : row.status === "ongoing" ? "ongoing" : null;
+    if (!status) return { ok: false, error: `${name}: durum seçilmeli.` };
+
+    const units = Number(row.units);
+    if (!Number.isInteger(units) || units < 1 || units > 500) {
+      return { ok: false, error: `${name}: daire sayısı 1 ile 500 arasında olmalı.` };
+    }
+
+    const deliveryYear = Number(row.deliveryYear);
+    if (!Number.isInteger(deliveryYear) || deliveryYear < 1990 || deliveryYear > 2100) {
+      return { ok: false, error: `${name}: teslim yılı geçersiz.` };
+    }
+
+    let progress: number | null = null;
+    if (status === "ongoing" && row.progress != null && row.progress !== "") {
+      const value = Number(row.progress);
+      if (!Number.isInteger(value) || value < 0 || value > 100) {
+        return { ok: false, error: `${name}: ilerleme 0 ile 100 arasında olmalı.` };
+      }
+      progress = value;
+    }
+
+    const coverKey = clip(row.coverKey, 40);
+    if (!isImageKey(coverKey)) return { ok: false, error: `${name}: kapak görseli seçilmeli.` };
+
+    const gallerySource = Array.isArray(row.galleryKeys) ? row.galleryKeys : [];
+    const galleryKeys = gallerySource.map((key) => clip(key, 40)).filter(isImageKey).slice(0, 6);
+    if (!galleryKeys.includes(coverKey)) galleryKeys.unshift(coverKey);
+
+    const specs = (Array.isArray(row.specs) ? row.specs : [])
+      .slice(0, 12)
+      .map((spec) => {
+        const entry = spec as Record<string, unknown>;
+        return { label: clip(entry?.label, 40), value: clip(entry?.value, 80) };
+      })
+      .filter((spec) => spec.label && spec.value);
+
+    const floorPlans = (Array.isArray(row.floorPlans) ? row.floorPlans : [])
+      .slice(0, 8)
+      .map((plan) => {
+        const entry = plan as Record<string, unknown>;
+        return {
+          type: clip(entry?.type, 30),
+          area: clip(entry?.area, 30),
+          count: Number(entry?.count),
+        };
+      })
+      .filter(
+        (plan) =>
+          plan.type && plan.area && Number.isInteger(plan.count) && plan.count > 0 && plan.count <= 200,
+      );
+
+    const features = (Array.isArray(row.features) ? row.features : [])
+      .map((feature) => clip(feature, 80))
+      .filter(Boolean)
+      .slice(0, 12);
+
+    const summary = clip(row.summary, 600);
+    if (summary.length < 10) return { ok: false, error: `${name}: kısa bir açıklama yazın.` };
+
+    projects.push({
+      id,
+      name,
+      location: clip(row.location, 80) || "Bahçelievler / İstanbul",
+      neighborhood: clip(row.neighborhood, 40) || "Soğanlı",
+      status,
+      units,
+      floors: clip(row.floors, 60) || "—",
+      deliveryYear,
+      progress,
+      summary,
+      coverKey,
+      galleryKeys,
+      specs,
+      floorPlans,
+      features,
+    });
+  }
+
+  return { ok: true, projects };
+}

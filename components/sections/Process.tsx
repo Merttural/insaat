@@ -20,7 +20,7 @@ export function Process() {
               as="li"
               key={step.title}
               delay={index * 0.08}
-              className="group relative flex h-full flex-col rounded-xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold-500/60 hover:shadow-xl"
+              className="group relative flex h-full flex-col rounded-xl border border-slate-200 bg-white p-7 shadow-sm transition duration-500 hover:-translate-y-2 hover:border-gold-500/60 hover:shadow-xl"
             >
                 <span
                   aria-hidden="true"
@@ -28,7 +28,7 @@ export function Process() {
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="flex h-14 w-14 items-center justify-center rounded-lg bg-navy-900 text-gold-400">
+                <span className="flex h-14 w-14 items-center justify-center rounded-lg bg-navy-900 text-gold-400 transition duration-500 group-hover:scale-110 group-hover:-rotate-6">
                   <step.icon className="h-7 w-7" aria-hidden="true" />
                 </span>
                 <h3 className="mt-6 text-xl leading-snug font-semibold text-navy-900">

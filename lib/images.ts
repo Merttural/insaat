@@ -92,3 +92,9 @@ export const IMAGES = {
     "Kule vinçlerle yükselen konut blokları",
   ),
 } as const;
+
+export type ImageKey = keyof typeof IMAGES;
+
+export const IMAGE_CHOICES: { key: ImageKey; alt: string; src: string }[] = (
+  Object.keys(IMAGES) as ImageKey[]
+).map((key) => ({ key, alt: IMAGES[key].alt, src: IMAGES[key].src }));

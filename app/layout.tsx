@@ -1,20 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Rubik } from "next/font/google";
 
 import { MotionProvider } from "@/components/ui/MotionProvider";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { SITE } from "@/lib/site";
 
 import "./globals.css";
 
 // Türkçe karakterler (ş, ğ, İ, ı...) için latin-ext alt kümesi gereklidir.
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const rubik = Rubik({
+  variable: "--font-rubik",
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
@@ -37,14 +32,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0F172A",
+  themeColor: "#394042",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="tr" className={`${inter.variable} ${jakarta.variable}`}>
+    <html lang="tr" className={rubik.variable}>
       <body>
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <ScrollProgress />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 "use client";
 
-import { CheckCircle2, Clock, Mail, MapPin, Navigation, Phone, Send } from "lucide-react";
+import { motion } from "framer-motion";
+import { CheckCircle2, Clock, MapPin, Navigation, Phone, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 import { Reveal } from "@/components/ui/Reveal";
@@ -96,7 +97,7 @@ export function Contact() {
         />
 
         <div className="mt-14 grid gap-10 lg:grid-cols-5">
-          <Reveal className="space-y-6 lg:col-span-2">
+          <Reveal from="left" className="space-y-6 lg:col-span-2">
             <address className="space-y-5 rounded-xl bg-navy-900 p-8 text-slate-200 not-italic">
               <h3 className="text-xl font-semibold text-white">{SITE.name}</h3>
               <p className="flex gap-4">
@@ -114,18 +115,12 @@ export function Contact() {
                 </a>
               </p>
               <p className="flex items-center gap-4">
-                <Mail className="h-5 w-5 shrink-0 text-gold-400" aria-hidden="true" />
-                <a href={`mailto:${SITE.email}`} className="break-all hover:text-gold-300">
-                  {SITE.email}
-                </a>
-              </p>
-              <p className="flex items-center gap-4">
                 <Clock className="h-5 w-5 shrink-0 text-gold-400" aria-hidden="true" />
                 <span>Hafta içi 09:00 – 18:30</span>
               </p>
             </address>
 
-            {/* Harita yer tutucusu: gerçek adres belli olunca Google Maps gömme kodu eklenecek. */}
+            {/* Adres araması: gömülü harita yerine Google Haritalar bağlantısı. */}
             <a
               href={mapsUrl()}
               target="_blank"
@@ -146,14 +141,26 @@ export function Contact() {
             </a>
           </Reveal>
 
-          <Reveal delay={0.1} className="lg:col-span-3">
+          <Reveal from="right" delay={0.12} className="lg:col-span-3">
             <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
               {submitted ? (
-                <div role="status" className="py-10 text-center">
-                  <CheckCircle2
-                    className="mx-auto h-14 w-14 text-gold-600"
-                    aria-hidden="true"
-                  />
+                <motion.div
+                  role="status"
+                  className="py-10 text-center"
+                  initial={{ opacity: 0, scale: 0.92 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                >
+                  <motion.span
+                    className="inline-flex"
+                    initial={{ scale: 0.4, rotate: -12 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ type: "spring", stiffness: 260, damping: 16 }}
+                  >
+                    <CheckCircle2
+                      className="mx-auto h-14 w-14 text-gold-600"
+                      aria-hidden="true"
+                    />
+                  </motion.span>
                   <h3 className="mt-5 text-2xl font-semibold text-navy-900">
                     Talebiniz hazırlandı
                   </h3>
@@ -171,7 +178,7 @@ export function Contact() {
                   >
                     Yeni Talep Oluştur
                   </button>
-                </div>
+                </motion.div>
               ) : (
                 <form onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
                   <h3 className="text-xl font-semibold text-navy-900 sm:col-span-2">
@@ -230,7 +237,7 @@ export function Contact() {
                       aria-invalid={Boolean(errors.district)}
                       aria-describedby={errors.district ? "hata-district" : undefined}
                       className={fieldClass}
-                      placeholder="Örn. Kadıköy / Moda"
+                      placeholder="Örn. Bahçelievler / Soğanlı"
                     />
                     {errors.district && (
                       <FieldError id="hata-district" message={errors.district} />

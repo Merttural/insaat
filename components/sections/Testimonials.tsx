@@ -27,11 +27,12 @@ export function Testimonials() {
             <Reveal
               as="li"
               key={item.name}
+              from="scale"
               delay={index * 0.1}
-              className="relative flex h-full flex-col rounded-xl border border-slate-200 bg-mist p-8"
+              className="group relative flex h-full flex-col rounded-xl border border-slate-200 bg-mist p-8 transition duration-500 hover:-translate-y-2 hover:shadow-xl"
             >
               <Quote
-                className="absolute top-6 right-6 h-10 w-10 text-gold-200"
+                className="absolute top-6 right-6 h-10 w-10 text-gold-200 transition duration-500 group-hover:scale-125 group-hover:text-gold-400"
                 aria-hidden="true"
               />
               <blockquote className="flex-1 text-base leading-relaxed text-slate-700">

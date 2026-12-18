@@ -11,10 +11,21 @@ import {
 } from "lucide-react";
 
 export const STATS = [
-  { value: "25+", label: "Yıllık Tecrübe" },
-  { value: "45+", label: "Tamamlanan Proje" },
-  { value: "1.200+", label: "Mutlu Kat Maliki" },
-  { value: "%100", label: "Zamanında Teslim" },
+  {
+    value: "Şeffaf",
+    label: "Sözleşme",
+    text: "Paylaşım oranı, malzeme markası ve teslim tarihi noter onaylı sözleşmede yazılıdır.",
+  },
+  {
+    value: "Kesintisiz",
+    label: "Kira Yardımı",
+    text: "Tahliyeden anahtar teslimine kadar kira yardımınız her ay hesabınıza yatar.",
+  },
+  {
+    value: "İskanlı",
+    label: "Teslim",
+    text: "Dairenizi yapı kullanma izin belgesi alınmış olarak, yazılı takvimle teslim ederiz.",
+  },
 ] as const;
 
 export interface ProcessStep {
@@ -115,22 +126,22 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     name: "Mehmet Yıldırım",
     role: "Apartman Yöneticisi",
-    building: "Çınar Apartmanı · Moda, Kadıköy",
+    building: "Çınar Apartmanı · Soğanlı, Bahçelievler",
     quote:
-      "Elli yıllık binamızı yıkmaya karar vermek kolay olmadı. Aras Yapı ilk toplantıdan itibaren her soruya yazılı cevap verdi; sözleşmede ne yazıyorsa şantiyede onu gördük. Dairelerimizi söz verilen tarihten iki ay önce teslim aldık.",
+      "Elli yıllık binamızı yıkmaya karar vermek kolay olmadı. BG Yapı ilk toplantıdan itibaren her soruya yazılı cevap verdi; sözleşmede ne yazıyorsa şantiyede onu gördük. Dairelerimizi söz verilen tarihte teslim aldık.",
   },
   {
     name: "Ayşe Karaca",
     role: "Kat Maliki",
-    building: "Güneş Apartmanı · Suadiye, Kadıköy",
+    building: "Güneş Apartmanı · Şirinevler, Bahçelievler",
     quote:
       "En çok kira yardımı konusunda endişeliydim. İnşaat boyunca ödemem bir gün bile gecikmedi. Binamızın yükselişini şantiye kamerasından telefonumla izlemek ayrıca güven verdi.",
   },
   {
     name: "Hasan Demirtaş",
     role: "Site Yönetim Kurulu Başkanı",
-    building: "Yeşilyurt Sitesi · İçerenköy, Ataşehir",
+    building: "Yeşilyurt Sitesi · Yenibosna, Bahçelievler",
     quote:
-      "Üç ayrı firmadan teklif aldık; paylaşım oranlarını ve teknik şartnameyi bu kadar açık sunan tek firma Aras Yapı oldu. 36 kat malikinin tamamı sözleşmeyi gönül rahatlığıyla imzaladı.",
+      "Üç ayrı firmadan teklif aldık; paylaşım oranlarını ve teknik şartnameyi bu kadar açık sunan tek firma BG Yapı oldu. Kat maliklerinin tamamı sözleşmeyi gönül rahatlığıyla imzaladı.",
   },
 ];

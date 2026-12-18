@@ -98,15 +98,25 @@ function ModalContent({ project, onClose }: { project: Project; onClose: () => v
         </button>
 
         <div className="overflow-y-auto overscroll-contain">
-          <div className="relative aspect-[16/10] w-full bg-navy-900 sm:aspect-[16/8]">
-            <Image
-              key={image.src}
-              src={image.src}
-              alt={image.alt}
-              fill
-              sizes="(min-width: 1024px) 1024px, 100vw"
-              className="object-cover"
-            />
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy-900 sm:aspect-[16/8]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={image.src}
+                className="absolute inset-0"
+                initial={{ opacity: 0, scale: 1.05 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.4 }}
+              >
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  sizes="(min-width: 1024px) 1024px, 100vw"
+                  className="object-cover"
+                />
+              </motion.div>
+            </AnimatePresence>
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent"
