@@ -9,27 +9,55 @@ import { IMAGES } from "@/lib/images";
 import { STATUS_LABELS, type Project } from "@/lib/projects";
 
 const COPY = [
-  { lead: "Bahçelievler'in merkezinde,", accent: "yaşamın tam içinde." },
-  { lead: "Kat karşılığında yükselen,", accent: "ferah bir yaşam." },
-  { lead: "Şeffaf sözleşme,", accent: "zamanında teslim." },
-  { lead: "Sağlam temel,", accent: "aydınlık daireler." },
-  { lead: "Mahallenize değer katan", accent: "yeni yapılar." },
+  { lead: "Bahçelievler'de", accent: "kentsel dönüşüm." },
+  { lead: "Kat karşılığı inşaatta", accent: "yazılı teklif." },
+  { lead: "Riskli binalar için", accent: "ön değerlendirme." },
+  { lead: "Soğanlı'dan", accent: "açık bir süreç." },
+  { lead: "Bahçelievler'de", accent: "net bir muhatap." },
+];
+
+const SERVICE_SLIDES = [
+  {
+    id: "donusum",
+    image: IMAGES.hero,
+    name: "Kentsel Dönüşüm",
+    statusLabel: "Bahçelievler",
+    ...COPY[0],
+  },
+  {
+    id: "kat-karsiligi",
+    image: IMAGES.facadeBalconies,
+    name: "Kat Karşılığı",
+    statusLabel: "Yazılı paylaşım",
+    ...COPY[1],
+  },
+  {
+    id: "on-degerlendirme",
+    image: IMAGES.siteTeam,
+    name: "Ön Değerlendirme",
+    statusLabel: "İlk görüşme",
+    ...COPY[2],
+  },
+  {
+    id: "surec",
+    image: IMAGES.siteCranes,
+    name: "Dönüşüm Süreci",
+    statusLabel: "Adım adım",
+    ...COPY[3],
+  },
+  {
+    id: "iletisim",
+    image: IMAGES.lowRise,
+    name: "BG Yapı İnşaat",
+    statusLabel: "Soğanlı ofis",
+    ...COPY[4],
+  },
 ];
 
 export function Hero({ projects }: { projects: Project[] }) {
   const slides = useMemo(() => {
     const source = projects.length > 0 ? projects.slice(0, 5) : [];
-    if (source.length === 0) {
-      return [
-        {
-          id: "hero",
-          image: IMAGES.hero,
-          name: "BG Yapı",
-          statusLabel: "İnşaat",
-          ...COPY[0],
-        },
-      ];
-    }
+    if (source.length === 0) return SERVICE_SLIDES;
     return source.map((project, index) => ({
       id: project.id,
       image: project.cover,
@@ -104,13 +132,13 @@ export function Hero({ projects }: { projects: Project[] }) {
           </motion.h1>
         </AnimatePresence>
         <motion.a
-          href="#projeler"
+          href={projects.length > 0 ? "#projeler" : "#iletisim"}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.25, duration: 0.5 }}
           className="btn btn-gold mt-10 w-fit"
         >
-          Projeyi İncele
+          {projects.length > 0 ? "Projeyi İncele" : "Ön Değerlendirme Alın"}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </motion.a>
       </div>
@@ -120,7 +148,7 @@ export function Hero({ projects }: { projects: Project[] }) {
           <div
             className="flex gap-2 overflow-x-auto pr-40 pb-2"
             role="tablist"
-            aria-label="Öne çıkan projeler"
+            aria-label={projects.length > 0 ? "Öne çıkan projeler" : "Hizmetler"}
           >
             {slides.map((item, itemIndex) => {
               const active = itemIndex === safeIndex;

@@ -13,14 +13,14 @@ export function WhyUs() {
         <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-20">
           <Reveal>
             <h2 className="text-4xl leading-tight font-light text-balance sm:text-5xl lg:text-6xl">
-              Bahçelievler&apos;de yaşama değer katan yapılar inşa ediyoruz.
+              Bahçelievler&apos;de kentsel dönüşüm ve kat karşılığı inşaat.
             </h2>
           </Reveal>
           <Reveal from="right" delay={0.1} className="lg:pt-3">
             <p className="text-base leading-loose text-white/70 sm:text-lg">
               {SITE.name}, Soğanlı&apos;daki ofisinden kat karşılığı inşaat ve kentsel dönüşüm
-              yürütür. Paylaşım oranı, malzeme standardı ve teslim tarihi ilk görüşmede masaya
-              konur; her daire yapı kullanma izin belgesiyle teslim edilir.
+              yürütür. Paylaşım oranı, malzeme standardı ve teslim takvimini ilk görüşmeden
+              sonra yazılı olarak paylaşırız.
             </p>
             <a
               href="#iletisim"
@@ -32,12 +32,12 @@ export function WhyUs() {
         </div>
 
         <div className="mt-16 flex flex-wrap gap-8 text-lg font-light sm:gap-14">
-          <a href="#projeler" className="inline-flex items-center gap-3 hover:text-gold-300">
-            Devam Eden Projeler
+          <a href="#surec" className="inline-flex items-center gap-3 hover:text-gold-300">
+            Kentsel Dönüşüm Süreci
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
-          <a href="#projeler" className="inline-flex items-center gap-3 hover:text-gold-300">
-            Tamamlanan Projeler
+          <a href="#iletisim" className="inline-flex items-center gap-3 hover:text-gold-300">
+            Ön Değerlendirme
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
@@ -59,13 +59,13 @@ export function WhyUs() {
             </p>
           </div>
           <a
-            href="#projeler"
+            href="#iletisim"
             className="relative mt-4 flex h-56 max-w-xs flex-col justify-between rounded-2xl bg-gold-500 p-7 text-white sm:absolute sm:bottom-0 sm:left-10 sm:mt-0 sm:translate-y-1/4"
           >
             <span className="text-2xl leading-tight font-light">
-              Projelerimizi
+              Binanız için
               <br />
-              inceleyin
+              görüşelim
             </span>
             <ArrowRight className="h-8 w-8" aria-hidden="true" />
           </a>
@@ -83,7 +83,7 @@ export function WhyUs() {
         <div className="absolute inset-0 bg-navy-950/55" />
         <div className="container-page relative">
           <h2 className="mx-auto max-w-3xl text-center text-4xl leading-tight font-light text-balance sm:text-5xl">
-            Her yeni binada daha sağlam, daha ferah bir yaşam.
+            Her yeni işte daha sağlam, daha ferah bir yaşam hedefi.
           </h2>
           <ul className="mt-16 grid gap-12 md:grid-cols-3">
             {STATS.map((stat, index) => (

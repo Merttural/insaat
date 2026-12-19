@@ -10,12 +10,12 @@ export const SITE = {
   logoSecondary: "İNŞAAT",
   url: "https://www.bgyapi.example",
   description:
-    "Bahçelievler merkezli BG Yapı İnşaat; kat karşılığı inşaat ve kentsel dönüşümde şeffaf sözleşme, düzenli kira yardımı ve iskanlı teslim ilkesiyle çalışır.",
+    "Bahçelievler’de kentsel dönüşüm ve kat karşılığı inşaat yapan BG Yapı İnşaat; yazılı teklif, açık paylaşım ve iskanlı teslim hedefiyle çalışır.",
   phoneLabel: "GSM",
-  phoneDisplay: "0534 338 88 14",
-  phoneHref: "tel:+905343388814",
+  phoneDisplay: "0530 172 04 15",
+  phoneHref: "tel:+905301720415",
   /** Uluslararası biçimde, başında + olmadan (wa.me biçimi). */
-  whatsappNumber: "905343388814",
+  whatsappNumber: "905301720415",
   address: {
     line1: "Soğanlı Mahallesi, Mustafa Kemal Paşa Caddesi No: 152/A",
     line2: "Bahçelievler / İstanbul",
@@ -31,7 +31,7 @@ export const NAV_LINKS = [
   { label: "Kurumsal", href: "#kurumsal" },
   { label: "Projeler", href: "#projeler" },
   { label: "Kentsel Dönüşüm", href: "#surec" },
-  { label: "Referanslar", href: "#referanslar" },
+  { label: "Yaklaşım", href: "#yaklasim" },
   { label: "İletişim", href: "#iletisim" },
 ] as const;
 

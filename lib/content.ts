@@ -14,17 +14,17 @@ export const STATS = [
   {
     value: "Şeffaf",
     label: "Sözleşme",
-    text: "Paylaşım oranı, malzeme markası ve teslim tarihi noter onaylı sözleşmede yazılıdır.",
+    text: "Paylaşım oranı, malzeme standardı ve teslim takvimi ilk görüşmeden sonra yazılı teklifte yer alır.",
   },
   {
-    value: "Kesintisiz",
-    label: "Kira Yardımı",
-    text: "Tahliyeden anahtar teslimine kadar kira yardımınız her ay hesabınıza yatar.",
+    value: "Yazılı",
+    label: "Süreç",
+    text: "Her adımda ne yapılacağını, ne zaman yapılacağını ve kimin sorumlu olduğunu yazılı olarak paylaşıyoruz.",
   },
   {
     value: "İskanlı",
     label: "Teslim",
-    text: "Dairenizi yapı kullanma izin belgesi alınmış olarak, yazılı takvimle teslim ederiz.",
+    text: "Hedefimiz, daireyi yapı kullanma izin belgesi alınmış olarak ve sözleşmedeki takvimle teslim etmektir.",
   },
 ] as const;
 
@@ -38,46 +38,46 @@ export interface ProcessStep {
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     icon: SearchCheck,
-    title: "Ücretsiz Risk Analizi & Değerleme",
+    title: "Ücretsiz Ön Değerlendirme",
     description:
-      "Binanızın taşıyıcı sistemini, zemin koşullarını ve imar haklarını lisanslı kuruluşlarla birlikte inceliyor; sonuçları tüm kat maliklerine yazılı rapor olarak sunuyoruz.",
+      "Binanızın durumunu, parsel bilgilerini ve dönüşüm için ilk bakışta görünen kısıtları birlikte konuşuruz. Uygunsa sonraki teknik incelemeyi planlarız.",
     points: [
-      "Riskli yapı tespiti ve karot analizi",
-      "Güncel imar durumu ve emsal hesabı",
-      "Bağımsız gayrimenkul değerleme raporu",
+      "Bina ve parsel için ilk görüşme",
+      "Riskli yapı süreci hakkında bilgilendirme",
+      "Kat maliklerine yazılı ön not",
     ],
   },
   {
     icon: Scale,
-    title: "Adil Paylaşım & Hukuki Güvence",
+    title: "Paylaşım ve Sözleşme",
     description:
-      "Paylaşım oranı, daire büyüklükleri ve teslim tarihi ilk toplantıda açıkça masaya konur. Her kat malikinin hakkı noter onaylı sözleşmeyle güvence altına alınır.",
+      "Paylaşım oranı, daire büyüklükleri ve teslim takvimi kat malikleriyle açıkça konuşulur. Anlaşma sağlanırsa haklar sözleşmede yazılı hale gelir.",
     points: [
-      "Noter onaylı kat karşılığı inşaat sözleşmesi",
-      "Marka ve model yazılı teknik şartname",
-      "Gecikmeye karşı cezai şart maddesi",
+      "Kat karşılığı paylaşım modeli",
+      "Marka ve standartları yazan teknik şartname",
+      "Sözleşme öncesi soruların yazılı yanıtı",
     ],
   },
   {
     icon: HandCoins,
-    title: "Kira Yardımı & Taşınma Desteği",
+    title: "Tahliye ve Yapım",
     description:
-      "Tahliyeden anahtar teslimine kadar kira yardımınız her ay düzenli olarak hesabınıza yatar. Taşınma ve resmi başvuru süreçlerinde ekibimiz yanınızdadır.",
+      "Ruhsat ve tahliye adımları netleşince yapım başlar. Kira yardımı ve taşınma desteği, imzalanan sözleşmede nasıl yazıldıysa o şekilde yürütülür.",
     points: [
-      "İnşaat süresince kesintisiz kira yardımı",
-      "Taşınma organizasyonu desteği",
-      "Devlet kira yardımı başvurularında rehberlik",
+      "Sözleşmede yazan kira yardımı",
+      "Taşınma sürecinde bilgilendirme",
+      "Resmi başvurularda yönlendirme",
     ],
   },
   {
     icon: KeyRound,
-    title: "Anahtar Teslim & İskan Garantisi",
+    title: "Teslim ve İskan",
     description:
-      "Birinci sınıf malzemeyle yükselen binanızı şantiye kamerasından ve aylık raporlardan takip eder, dairenizi iskanı alınmış olarak teslim alırsınız.",
+      "İnşaat ilerledikçe kat maliklerini bilgilendiririz. Teslim, yapı kullanma izin belgesi ve sözleşmedeki koşullar tamamlandığında yapılır.",
     points: [
-      "7/24 şantiye kamerası ve aylık ilerleme raporu",
-      "Yapı kullanma izin belgesiyle (iskan) teslim",
-      "Teslim sonrası garanti ve teknik servis",
+      "İnşaat ilerlemesinin düzenli paylaşımı",
+      "Yapı kullanma izin belgesiyle teslim hedefi",
+      "Teslim sonrası iletişim için muhatap",
     ],
   },
 ];
@@ -91,57 +91,46 @@ export interface QualityStandard {
 export const QUALITY_STANDARDS: QualityStandard[] = [
   {
     icon: Layers,
-    title: "Zemin Etüdü ve Radye Temel",
+    title: "Zemin ve Taşıyıcı Sistem",
     description:
-      "Her projeye parsel bazlı zemin etüdüyle başlıyor; binalarımızı radye temel ve perde duvarlı taşıyıcı sistemle, güncel Türkiye Bina Deprem Yönetmeliği'ne uygun inşa ediyoruz.",
+      "Her işe parselin zemin koşullarını görerek başlarız. Taşıyıcı sistemi güncel deprem yönetmeliğine uygun kurmayı esas alırız.",
   },
   {
     icon: Gem,
-    title: "1. Sınıf Malzeme ve İşçilik",
+    title: "Şartnamede Yazılı Malzeme",
     description:
-      "C35/C40 hazır beton, TSE belgeli nervürlü çelik ve markalı ince yapı malzemeleri kullanıyoruz. Her malzeme teknik şartnamede marka ve model olarak yazılıdır.",
+      "Kullanılacak beton, çelik ve ince yapı malzemeleri teklifte marka veya standart olarak yazılır. Sözlü vaat yerine yazılı liste esas alınır.",
   },
   {
     icon: Landmark,
-    title: "Öz Sermaye Gücü",
+    title: "Bahçelievler Odağı",
     description:
-      "Projelerimizi ön satışa bağlı kalmadan öz kaynaklarımızla finanse ediyoruz. Piyasa koşulları ne olursa olsun şantiyede iş durmaz, teslim tarihi değişmez.",
+      "Çalışma alanımız Bahçelievler ve çevresindeki konut dönüşümüdür. İlk görüşmeyi Soğanlı’daki ofisten yürütürüz.",
   },
   {
     icon: BadgeCheck,
-    title: "İskan ve Garanti Taahhüdü",
+    title: "Açık Muhataplık",
     description:
-      "Dairenizi yapı kullanma izin belgesi alınmış olarak teslim ediyor; taşıyıcı sistemde ve ortak alanlarda teslim sonrası garanti ve teknik servis sunuyoruz.",
+      "Kat malikleri sorularını tek bir muhataba iletebilir. Paylaşım, takvim ve malzeme kararları toplantıda konuşulmadan kesinleşmez.",
   },
 ];
 
-export interface Testimonial {
-  name: string;
-  role: string;
-  building: string;
-  quote: string;
+export interface ApproachItem {
+  title: string;
+  text: string;
 }
 
-export const TESTIMONIALS: Testimonial[] = [
+export const APPROACH_ITEMS: ApproachItem[] = [
   {
-    name: "Mehmet Yıldırım",
-    role: "Apartman Yöneticisi",
-    building: "Çınar Apartmanı · Soğanlı, Bahçelievler",
-    quote:
-      "Elli yıllık binamızı yıkmaya karar vermek kolay olmadı. BG Yapı ilk toplantıdan itibaren her soruya yazılı cevap verdi; sözleşmede ne yazıyorsa şantiyede onu gördük. Dairelerimizi söz verilen tarihte teslim aldık.",
+    title: "Açık bir muhataplık",
+    text: "BG Yapı İnşaat, Bahçelievler’de kentsel dönüşüm ve kat karşılığı inşaat yürütür. İlk görüşmeden itibaren süreci açık tutarız.",
   },
   {
-    name: "Ayşe Karaca",
-    role: "Kat Maliki",
-    building: "Güneş Apartmanı · Şirinevler, Bahçelievler",
-    quote:
-      "En çok kira yardımı konusunda endişeliydim. İnşaat boyunca ödemem bir gün bile gecikmedi. Binamızın yükselişini şantiye kamerasından telefonumla izlemek ayrıca güven verdi.",
+    title: "Önce binayı ve malikleri dinlemek",
+    text: "İlk adım satış değil, binanın durumunu ve kat maliklerinin beklentisini anlamaktır. Uygun olmayan bir iş için süreç başlatmayız.",
   },
   {
-    name: "Hasan Demirtaş",
-    role: "Site Yönetim Kurulu Başkanı",
-    building: "Yeşilyurt Sitesi · Yenibosna, Bahçelievler",
-    quote:
-      "Üç ayrı firmadan teklif aldık; paylaşım oranlarını ve teknik şartnameyi bu kadar açık sunan tek firma BG Yapı oldu. Kat maliklerinin tamamı sözleşmeyi gönül rahatlığıyla imzaladı.",
+    title: "Kararlar yazılı olsun",
+    text: "Paylaşım oranı, malzeme ve takvim konuşulmadan imza istenmez. Anlaşılan her madde sözleşmede ve teknik şartnamede yer alır.",
   },
 ];

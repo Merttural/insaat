@@ -32,14 +32,14 @@ export function Footer() {
         <div className="text-base">
           <ul className="space-y-4">
             <li>
-              <a href="#projeler" className="inline-flex items-center gap-2 hover:text-gold-700">
-                Tamamlanan Projeler
+              <a href="#yaklasim" className="inline-flex items-center gap-2 hover:text-gold-700">
+                Çalışma Yaklaşımımız
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </li>
             <li>
               <a href="#projeler" className="inline-flex items-center gap-2 hover:text-gold-700">
-                Devam Eden Projeler
+                Projeler
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </li>
@@ -71,8 +71,8 @@ export function Footer() {
       <div className="bg-navy-900 text-white">
         <div className="container-page space-y-3 py-6 text-center text-xs leading-relaxed text-white/70 sm:text-sm">
           <p>
-            Bu sitedeki görseller ve proje bilgileri tanıtım amaçlıdır. Paylaşım oranı ve teslim
-            tarihi her bina için ayrıca hazırlanan sözleşmede belirlenir.
+            Bu sitedeki görseller tanıtım amaçlıdır. Paylaşım oranı ve teslim tarihi her bina
+            için ayrıca hazırlanan sözleşmede belirlenir.
           </p>
           <p>© {new Date().getFullYear()} {SITE.name}. Tüm hakları saklıdır.</p>
         </div>

@@ -30,11 +30,16 @@ export function Projects({ projects }: { projects: Project[] }) {
     <section id="projeler" className="bg-white py-20 sm:py-28">
       <div className="container-page">
         <SectionHeading
-          eyebrow="Projelerimiz"
-          title="Tamamladığımız ve Yükselen Projeler"
-          description="Her proje, kat maliklerinin bugün kapısını çaldığınızda tanışabileceği gerçek bir bina. Detaylar için projeyi inceleyin."
+          eyebrow="Projeler"
+          title="Bahçelievler'deki Projeler"
+          description={
+            projects.length > 0
+              ? "Yayındaki projelerin konumunu ve durumunu buradan inceleyebilirsiniz."
+              : "Projeler bu alanda yayınlanır. Binanız için ön değerlendirme isteyebilirsiniz."
+          }
         />
 
+        {projects.length > 0 && (
         <div
           role="tablist"
           aria-label="Proje durumuna göre filtrele"
@@ -72,7 +77,18 @@ export function Projects({ projects }: { projects: Project[] }) {
             );
           })}
         </div>
+        )}
 
+        {projects.length === 0 ? (
+          <div className="mx-auto mt-12 max-w-2xl rounded-[1.75rem] bg-mist px-8 py-12 text-center">
+            <p className="text-lg font-light text-navy-900">
+              Proje bilgileri yayınlandıkça burada yer alır.
+            </p>
+            <a href="#iletisim" className="btn btn-navy mt-8">
+              Ücretsiz ön değerlendirme alın
+            </a>
+          </div>
+        ) : (
         <ul
           id="proje-listesi"
           role="tabpanel"
@@ -149,6 +165,7 @@ export function Projects({ projects }: { projects: Project[] }) {
             ))}
           </AnimatePresence>
         </ul>
+        )}
       </div>
 
       <ProjectModal project={selected} onClose={closeModal} />

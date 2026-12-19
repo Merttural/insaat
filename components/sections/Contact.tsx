@@ -93,7 +93,7 @@ export function Contact() {
         <SectionHeading
           eyebrow="İletişim"
           title="Ücretsiz Ön Değerlendirme Talep Edin"
-          description="Binanızın bilgilerini paylaşın; uzman ekibimiz 1 iş günü içinde sizi arayarak imar haklarınız ve olası paylaşım modelleri hakkında bilgi versin."
+          description="Binanızın bilgilerini paylaşın. Bahçelievler’deki binanız için ilk görüşmede imar durumu ve olası paylaşım modelini birlikte konuşalım."
         />
 
         <div className="mt-14 grid gap-10 lg:grid-cols-5">
