@@ -10,6 +10,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import type { ImageKey } from "@/lib/images";
+
 export const STATS = [
   {
     value: "Şeffaf",
@@ -112,6 +114,35 @@ export const QUALITY_STANDARDS: QualityStandard[] = [
     title: "Açık Muhataplık",
     description:
       "Kat malikleri sorularını tek bir muhataba iletebilir. Paylaşım, takvim ve malzeme kararları toplantıda konuşulmadan kesinleşmez.",
+  },
+];
+
+export interface ServiceItem {
+  title: string;
+  text: string;
+  image: ImageKey;
+}
+
+export const SERVICES: ServiceItem[] = [
+  {
+    title: "Kat karşılığı inşaat",
+    text: "Binanız için paylaşım oranı ve ön değerlendirme.",
+    image: "siteRebar",
+  },
+  {
+    title: "Kentsel dönüşüm",
+    text: "Eski veya riskli bina için dönüşüm süreci.",
+    image: "kentselDonusumSite",
+  },
+  {
+    title: "Bina yenileme",
+    text: "Mevcut yapı için yenileme seçenekleri.",
+    image: "binaYenilemeSite",
+  },
+  {
+    title: "Ön değerlendirme",
+    text: "İmar durumu ve süreç için ilk görüşme.",
+    image: "siteTeam",
   },
 ];
 

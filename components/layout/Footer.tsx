@@ -1,9 +1,9 @@
 import { ArrowUpRight, Phone } from "lucide-react";
 
 import { Logo } from "@/components/ui/Logo";
-import { NAV_LINKS, SITE } from "@/lib/site";
+import { SITE, navLinks } from "@/lib/site";
 
-export function Footer() {
+export function Footer({ showProjects }: { showProjects: boolean }) {
   return (
     <footer className="bg-[#eef1f2] text-navy-900">
       <div className="container-page grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
@@ -18,7 +18,7 @@ export function Footer() {
 
         <nav aria-label="Hızlı linkler" className="text-2xl font-light">
           <ul className="space-y-4">
-            {NAV_LINKS.map((link) => (
+            {navLinks(showProjects).map((link) => (
               <li key={link.href}>
                 <a href={link.href} className="group inline-flex items-center gap-2 hover:text-gold-700">
                   {link.label}
@@ -37,12 +37,14 @@ export function Footer() {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </li>
+            {showProjects && (
             <li>
               <a href="#projeler" className="inline-flex items-center gap-2 hover:text-gold-700">
                 Projeler
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </li>
+            )}
             <li>
               <a href="#surec" className="inline-flex items-center gap-2 hover:text-gold-700">
                 Kentsel Dönüşüm Süreci
@@ -73,6 +75,16 @@ export function Footer() {
           <p>
             Bu sitedeki görseller tanıtım amaçlıdır. Paylaşım oranı ve teslim tarihi her bina
             için ayrıca hazırlanan sözleşmede belirlenir.
+          </p>
+          <p>
+            Hizmetler bölümündeki inşaat fotoğrafları örnek görsellerdir. Fotoğraflar: buzkozan,{" "}
+            <a
+              href="https://creativecommons.org/licenses/by/3.0/"
+              className="underline decoration-white/40 underline-offset-2 hover:text-white"
+            >
+              CC BY 3.0
+            </a>
+            . Görseller kırpılarak kullanılmıştır.
           </p>
           <p>© {new Date().getFullYear()} {SITE.name}. Tüm hakları saklıdır.</p>
         </div>

@@ -29,11 +29,16 @@ export const SITE = {
 
 export const NAV_LINKS = [
   { label: "Kurumsal", href: "#kurumsal" },
+  { label: "Hizmetler", href: "#hizmetler" },
   { label: "Projeler", href: "#projeler" },
   { label: "Kentsel Dönüşüm", href: "#surec" },
   { label: "Yaklaşım", href: "#yaklasim" },
   { label: "İletişim", href: "#iletisim" },
 ] as const;
+
+export function navLinks(showProjects: boolean) {
+  return showProjects ? NAV_LINKS : NAV_LINKS.filter((link) => link.href !== "#projeler");
+}
 
 export const CTA_LABEL = "Sizi Arayalım";
 

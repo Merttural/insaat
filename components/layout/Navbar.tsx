@@ -5,7 +5,7 @@ import { Phone } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Logo } from "@/components/ui/Logo";
-import { NAV_LINKS, SITE } from "@/lib/site";
+import { SITE, navLinks } from "@/lib/site";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -25,7 +25,7 @@ const item = {
   closed: { opacity: 0, x: -28, transition: { duration: 0.2 } },
 };
 
-export function Navbar() {
+export function Navbar({ showProjects }: { showProjects: boolean }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -133,7 +133,7 @@ export function Navbar() {
           >
             <div className="container-page flex h-full flex-col justify-center pt-28 pb-12">
               <ul className="space-y-1">
-                {NAV_LINKS.map((link, index) => (
+                {navLinks(showProjects).map((link, index) => (
                   <motion.li key={link.href} variants={item}>
                     <a
                       href={link.href}

@@ -11,6 +11,10 @@ function unsplash(photoId: string, alt: string, width = 1600): SiteImage {
   };
 }
 
+function local(src: string, alt: string): SiteImage {
+  return { src, alt };
+}
+
 export const IMAGES = {
   hero: unsplash(
     "1515263487990-61b07816b324",
@@ -90,6 +94,20 @@ export const IMAGES = {
   siteCranes: unsplash(
     "1565008447742-97f6f38c985c",
     "Kule vinçlerle yükselen konut blokları",
+  ),
+
+  // Hizmetler: gerçek inşaat örnekleri. Firmanın kendi şantiyeleri değildir.
+  kentselDonusumSite: local(
+    "/images/hizmetler/gungoren-santiye.jpg",
+    "Apartmanların arasında süren konut inşaatı şantiyesi",
+  ),
+  binaYenilemeSite: local(
+    "/images/hizmetler/bina-yenileme.jpg",
+    "Zemin katında iskele kurulu konut binası",
+  ),
+  santiyeBanner: local(
+    "/images/hizmetler/santiye.jpg",
+    "Vinçler ve betonarme yapılarla süren konut inşaatı şantiyesi",
   ),
 } as const;
 
